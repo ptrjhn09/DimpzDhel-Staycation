@@ -96,7 +96,7 @@ function Nav() {
 
 function Hero() {
   const heroPhotos = getRoomPhotos("T3-1202");
-  const heroImage = heroPhotos[0];
+  const heroImage = heroPhotos[11];
 
   return (
     <section className="hero" id="home">
@@ -143,6 +143,7 @@ function Hero() {
   );
 }
 
+
 function Suites({ onSelect }) {
   return (
     <section className="section suites-section" id="suites">
@@ -154,22 +155,32 @@ function Suites({ onSelect }) {
 
       <div className="suite-grid">
         {suites.map((suite) => {
-          const photos = getRoomPhotos(suite.imageFolder);
-
           return (
             <article className="suite-card" key={suite.id}>
               <div className="suite-card-image">
-                {photos[0] ? (
-                  <img src={photos[0]} alt={suite.name} />
+                {suite.galleryCover ? (
+                  <img
+                    src={suite.galleryCover}
+                    alt={suite.name}
+                  />
                 ) : (
-                  <div className="image-placeholder">{suite.name}</div>
+                  <div className="image-placeholder">
+                    {suite.name}
+                  </div>
                 )}
-                <span className="image-tag">{suite.theme}</span>
+
+                <span className="image-tag">
+                  {suite.theme}
+                </span>
               </div>
 
               <div className="suite-card-body">
-                <span className="eyebrow">{suite.brand}</span>
+                <span className="eyebrow">
+                  {suite.brand}
+                </span>
+
                 <h3>{suite.name}</h3>
+
                 <p>{suite.description}</p>
 
                 <div className="suite-meta">
@@ -178,15 +189,10 @@ function Suites({ onSelect }) {
                   <span>⌖ {suite.floor}</span>
                 </div>
 
-                <div className="suite-price">
-                  <strong>{money(suite.weekdayPrice)}</strong>
-                  <span>weekday</span>
-                  <i>·</i>
-                  <strong>{money(suite.weekendPrice)}</strong>
-                  <span>weekend</span>
-                </div>
-
-                <button className="btn btn-primary full-btn" onClick={() => onSelect(suite.id)}>
+                <button
+                  className="btn btn-primary full-btn"
+                  onClick={() => onSelect(suite.id)}
+                >
                   View Unit Details
                 </button>
               </div>
@@ -198,9 +204,10 @@ function Suites({ onSelect }) {
   );
 }
 
+
+
 function UnitDetails({ selectedId, setSelectedId }) {
   const suite = suites.find((item) => item.id === selectedId) || suites[0];
-  const photos = getRoomPhotos(suite.imageFolder);
 
   const detailGroups = [
     ["Bedroom", suite.bedroom],
@@ -222,7 +229,11 @@ function UnitDetails({ selectedId, setSelectedId }) {
         {suites.map((item) => (
           <button
             key={item.id}
-            className={selectedId === item.id ? "unit-tab active" : "unit-tab"}
+            className={
+              selectedId === item.id
+                ? "unit-tab active"
+                : "unit-tab"
+            }
             onClick={() => setSelectedId(item.id)}
           >
             {item.name}
@@ -233,13 +244,17 @@ function UnitDetails({ selectedId, setSelectedId }) {
       <div className="details-intro">
         <div>
           <span className="eyebrow">{suite.brand}</span>
+
           <h3>{suite.name}</h3>
+
           <p>{suite.description}</p>
+
           <div className="details-facts">
             <span>{suite.theme}</span>
             <span>{suite.floor}</span>
             <span>{suite.stayDuration}</span>
           </div>
+
           <p className="checkin-info">
             <strong>Check-in:</strong> {suite.checkin}
             <br />
@@ -248,10 +263,15 @@ function UnitDetails({ selectedId, setSelectedId }) {
         </div>
 
         <div className="details-photo">
-          {photos[0] ? (
-            <img src={photos[0]} alt={`${suite.name} interior`} />
+          {suite.galleryCover ? (
+            <img
+              src={suite.galleryCover}
+              alt={`${suite.name} interior`}
+            />
           ) : (
-            <div className="image-placeholder">{suite.name}</div>
+            <div className="image-placeholder">
+              {suite.name}
+            </div>
           )}
         </div>
       </div>
@@ -260,8 +280,11 @@ function UnitDetails({ selectedId, setSelectedId }) {
         {detailGroups.map(([title, items]) => (
           <div className="detail-group" key={title}>
             <h4>{title}</h4>
+
             <ul>
-              {items.map((item) => <li key={item}>{item}</li>)}
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
           </div>
         ))}
@@ -269,7 +292,9 @@ function UnitDetails({ selectedId, setSelectedId }) {
 
       <a
         className="btn btn-primary"
-        href={messengerLink(`Hello! I would like to inquire about ${suite.name}.`)}
+        href={messengerLink(
+          `Hello! I would like to inquire about ${suite.name}.`
+        )}
         target="_blank"
         rel="noreferrer"
       >
@@ -278,6 +303,7 @@ function UnitDetails({ selectedId, setSelectedId }) {
     </section>
   );
 }
+
 
 function Amenities() {
   return (
@@ -300,63 +326,126 @@ function Amenities() {
   );
 }
 
+
+
 function Gallery({ selectedId }) {
+  const [activeUnit, setActiveUnit] = useState(null);
   const [activeImage, setActiveImage] = useState(null);
 
-  const allPhotos = useMemo(
-    () => suites.flatMap((suite) =>
-      getRoomPhotos(suite.imageFolder).map((src) => ({
-        src,
-        unit: suite.name,
-        id: suite.id
-      }))
-    ),
-    []
-  );
+const unitGalleries = useMemo(
+  () =>
+    suites.map((suite) => ({
+      ...suite,
+      cover: suite.galleryCover,
+      photos: getRoomPhotos(suite.imageFolder)
+    })),
+  []
+);
 
-  const visiblePhotos = selectedId
-    ? allPhotos.filter((photo) => photo.id === selectedId)
-    : allPhotos;
+  const visibleUnits = selectedId
+    ? unitGalleries.filter((unit) => unit.id === selectedId)
+    : unitGalleries;
+
+  const selectedUnit = unitGalleries.find(
+    (unit) => unit.id === activeUnit
+  );
 
   return (
     <section className="section" id="gallery">
       <SectionHeading
         eyebrow="TAKE A LOOK AROUND"
         title="Our staycation gallery"
-        description="A glimpse of the spaces where you can relax and make memories."
+        description={
+          activeUnit
+            ? `Explore all the photos of ${selectedUnit?.name}.`
+            : "Choose a unit to explore its rooms and interiors."
+        }
       />
 
-      <div className="gallery-grid">
-        {visiblePhotos.length ? visiblePhotos.map((photo, index) => (
+      {!activeUnit ? (
+        <div className="gallery-grid">
+          {visibleUnits.map((unit) => (
+            <button
+              className="gallery-item"
+              key={unit.id}
+              onClick={() => setActiveUnit(unit.id)}
+            >
+              {unit.galleryCover ? (
+                <img
+                  src={unit.galleryCover}
+                  alt={`${unit.name} cover`}
+                />
+              ) : (
+                <div className="empty-gallery">
+                  No cover photo available
+                </div>
+              )}
+
+              <span>{unit.name}</span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <>
           <button
-            className="gallery-item"
-            key={`${photo.src}-${index}`}
-            onClick={() => setActiveImage(photo)}
+            className="gallery-back"
+            onClick={() => {
+              setActiveUnit(null);
+              setActiveImage(null);
+            }}
           >
-            <img src={photo.src} alt={`${photo.unit} gallery photo ${index + 1}`} />
-            <span>{photo.unit}</span>
+            ← Back to all units
           </button>
-        )) : (
-          <p className="empty-gallery">
-            Add your unit photos to the corresponding image folders to display them here.
-          </p>
-        )}
-      </div>
+
+          <div className="gallery-grid">
+            {selectedUnit?.photos.map((src, index) => (
+              <button
+                className="gallery-item"
+                key={`${src}-${index}`}
+                onClick={() =>
+                  setActiveImage({
+                    src,
+                    unit: selectedUnit.name
+                  })
+                }
+              >
+                <img
+                  src={src}
+                  alt={`${selectedUnit.name} photo ${index + 1}`}
+                />
+                <span>{selectedUnit.name}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
 
       {activeImage && (
-        <div className="lightbox" onClick={() => setActiveImage(null)}>
-          <button className="lightbox-close" aria-label="Close image">✕</button>
+        <div
+          className="lightbox"
+          onClick={() => setActiveImage(null)}
+        >
+          <button
+            className="lightbox-close"
+            aria-label="Close image"
+            onClick={() => setActiveImage(null)}
+          >
+            ✕
+          </button>
+
           <img
             src={activeImage.src}
             alt={activeImage.unit}
             onClick={(event) => event.stopPropagation()}
           />
+
           <span>{activeImage.unit}</span>
         </div>
       )}
     </section>
   );
 }
+
 
 function Availability() {
   const [unitId, setUnitId] = useState(suites[0].id);
@@ -377,19 +466,41 @@ function Availability() {
       return { error: "Check-out must be later than check-in." };
     }
 
+    let weekdayNights = 0;
+    let weekendNights = 0;
     let total = 0;
 
     for (let day = 0; day < nights; day++) {
-      const date = new Date(start);
-      date.setDate(start.getDate() + day);
-      const isWeekend = date.getDay() === 5 || date.getDay() === 6;
-      total += isWeekend ? suite.weekendPrice : suite.weekdayPrice;
+      const currentDate = new Date(start);
+      currentDate.setDate(start.getDate() + day);
+
+      const dayOfWeek = currentDate.getDay();
+
+      // Friday and Saturday are treated as weekend days.
+      const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
+
+      if (isWeekend) {
+        weekendNights++;
+        total += suite.weekendPrice;
+      } else {
+        weekdayNights++;
+        total += suite.weekdayPrice;
+      }
     }
 
-    return { nights, total };
+    return {
+      nights,
+      weekdayNights,
+      weekendNights,
+      total
+    };
   }, [checkIn, checkOut, suite]);
 
-  const message = `Hello! I would like to inquire about ${suite.name}. Check-in: ${checkIn || "Not selected"}. Check-out: ${checkOut || "Not selected"}. Guests: ${guests}.`;
+  const message = `Hello! I would like to inquire about ${suite.name}.
+Check-in: ${checkIn || "Not selected"}
+Check-out: ${checkOut || "Not selected"}
+Guests: ${guests}
+Estimated total: ${estimate && !estimate.error ? money(estimate.total) : "To be calculated"}`;
 
   return (
     <section className="section availability-section" id="availability">
@@ -398,24 +509,24 @@ function Availability() {
           <span className="eyebrow">PLAN YOUR GETAWAY</span>
           <h2>Check your estimated stay cost</h2>
           <p>
-            Choose your preferred unit and dates to estimate your room rate.
-            This is not a live availability calendar. Please message us to
-            confirm available dates.
+            Select your preferred unit and booking dates to calculate
+            your estimated room cost. The total automatically depends
+            on the number of weekday and weekend nights in your stay.
+            Please message us to confirm availability.
           </p>
-          <div className="rate-note">
-            <span>Weekdays</span>
-            <strong>{money(1999)} / night</strong>
-            <span>Weekends</span>
-            <strong>{money(2199)} / night</strong>
-          </div>
         </div>
 
         <div className="booking-calculator">
           <label>
             Choose a unit
-            <select value={unitId} onChange={(event) => setUnitId(event.target.value)}>
+            <select
+              value={unitId}
+              onChange={(event) => setUnitId(event.target.value)}
+            >
               {suites.map((item) => (
-                <option key={item.id} value={item.id}>{item.name}</option>
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
               ))}
             </select>
           </label>
@@ -426,9 +537,16 @@ function Availability() {
               <input
                 type="date"
                 value={checkIn}
-                onChange={(event) => setCheckIn(event.target.value)}
+                onChange={(event) => {
+                  setCheckIn(event.target.value);
+
+                  if (checkOut && event.target.value >= checkOut) {
+                    setCheckOut("");
+                  }
+                }}
               />
             </label>
+
             <label>
               Check-out
               <input
@@ -442,9 +560,14 @@ function Availability() {
 
           <label>
             Number of guests
-            <select value={guests} onChange={(event) => setGuests(Number(event.target.value))}>
+            <select
+              value={guests}
+              onChange={(event) => setGuests(Number(event.target.value))}
+            >
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((number) => (
-                <option value={number} key={number}>{number} {number === 1 ? "guest" : "guests"}</option>
+                <option value={number} key={number}>
+                  {number} {number === 1 ? "guest" : "guests"}
+                </option>
               ))}
             </select>
           </label>
@@ -455,9 +578,29 @@ function Availability() {
                 <p className="error-text">{estimate.error}</p>
               ) : (
                 <>
-                  <span>{estimate.nights} {estimate.nights === 1 ? "night" : "nights"}</span>
+                  <span>
+                    Estimated cost for {estimate.nights}{" "}
+                    {estimate.nights === 1 ? "night" : "nights"}
+                  </span>
+
                   <strong>{money(estimate.total)}</strong>
-                  <small>Estimated room total. Final rate and availability must be confirmed.</small>
+
+                  <div className="estimate-breakdown">
+                    <div>
+                      <span>Weekday nights</span>
+                      <strong>{estimate.weekdayNights}</strong>
+                    </div>
+
+                    <div>
+                      <span>Weekend nights</span>
+                      <strong>{estimate.weekendNights}</strong>
+                    </div>
+                  </div>
+
+                  <small>
+                    This is an estimated room total. Final pricing and
+                    availability must be confirmed with the property.
+                  </small>
                 </>
               )}
             </div>
@@ -476,6 +619,7 @@ function Availability() {
     </section>
   );
 }
+
 
 function Packages() {
   return (

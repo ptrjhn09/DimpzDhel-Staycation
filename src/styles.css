@@ -378,12 +378,15 @@ p {
 
 .suite-card-image {
   position: relative;
-  height: 245px;
+  height: 450px;
   overflow: hidden;
 }
 
 .suite-card-image img {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
   transition: transform 0.5s;
 }
 
@@ -497,14 +500,17 @@ p {
 }
 
 .details-photo {
-  height: 350px;
+  height: 450px;
   overflow: hidden;
   border-radius: 20px;
   background: var(--alt);
 }
 
 .details-photo img {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .details-facts {
@@ -606,7 +612,7 @@ p {
 
 .gallery-item {
   position: relative;
-  height: 250px;
+  height: 450px;
   overflow: hidden;
   border: 0;
   border-radius: 15px;
@@ -615,7 +621,10 @@ p {
 }
 
 .gallery-item img {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
   transition: transform 0.4s;
 }
 
@@ -643,6 +652,21 @@ p {
   border: 1px dashed var(--line);
   border-radius: 15px;
   text-align: center;
+}
+
+.gallery-back {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+}
+
+.gallery-back:hover {
+  color: var(--accent);
 }
 
 .lightbox {
@@ -785,6 +809,32 @@ p {
 .error-text {
   color: #b33a3a;
   font-size: 13px;
+}
+
+.estimate-breakdown {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.estimate-breakdown div {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+
+.estimate-breakdown span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.estimate-breakdown strong {
+  font-size: 16px;
+  color: var(--ink);
 }
 
 /* FACILITIES */
@@ -1232,7 +1282,10 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .details-photo {
+  /* Keep all unit and gallery images the same height */
+  .suite-card-image,
+  .details-photo,
+  .gallery-item {
     height: 280px;
   }
 
@@ -1291,6 +1344,9 @@ p {
     grid-template-columns: 1fr;
   }
 
+  /* Same image height on mobile */
+  .suite-card-image,
+  .details-photo,
   .gallery-item {
     height: 230px;
   }

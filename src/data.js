@@ -1,4 +1,8 @@
 
+import tower3GalleryCover from "./assets/rooms/T3-1202/5.jpg";
+import tower4_2026GalleryCover from "./assets/rooms/T4-2026/716650146_873980449090905_6768272533617339145_n.jpg";
+import tower4_929GalleryCover from "./assets/rooms/T4-929/655285819_809909662164651_7437518971527968986_n.jpg";
+
 export const MESSENGER = "https://www.facebook.com/KwatroCincoStaycation";
 
 export const suites = [
@@ -10,6 +14,7 @@ export const suites = [
     theme: "City & Amenity View",
     floor: "12th Floor",
     imageFolder: "T3-1202",
+    galleryCover: tower3GalleryCover,
     description:
       "A fully furnished staycation unit with a balcony overlooking the city and condominium amenities. Enjoy a relaxing 22-hour stay with comfortable furnishings and entertainment for family and friends.",
     size: null,
@@ -66,6 +71,7 @@ export const suites = [
     theme: "Nordic Theme",
     floor: "20th Floor",
     imageFolder: "T4-2026",
+    galleryCover: tower4_2026GalleryCover,
     description:
       "A cozy Nordic-inspired unit with Taal Lake and city views. Enjoy a comfortable 22-hour stay with entertainment, extra sleeping arrangements, and an Instagrammable backdrop.",
     size: null,
@@ -126,6 +132,7 @@ export const suites = [
     theme: "Modern Theme",
     floor: "9th Floor",
     imageFolder: "T4-929",
+    galleryCover: tower4_929GalleryCover,
     description:
       "A modern-themed unit with Taal Lake and city views. It offers a comfortable space for guests, complete with kitchen essentials and entertainment facilities for a relaxing Tagaytay getaway.",
     size: null,
@@ -299,7 +306,7 @@ export const faqs = [
   {
     question: "How much is the rate per night?",
     answer:
-      "The weekday rate is ₱1,999 per night, while the weekend rate is ₱2,199 per night. Rates may be subject to change during holidays or special dates."
+      "Room rates depend on your selected dates and the number of nights. Please use our booking calculator to view your estimated total, then message us to confirm your reservation."
   },
   {
     question: "What are the check-in and check-out times?",
