@@ -16,7 +16,7 @@ export const suites = [
     imageFolder: "T3-1202",
     galleryCover: tower3GalleryCover,
     description:
-      "A fully furnished staycation unit with a balcony overlooking the city and condominium amenities. Enjoy a relaxing 22-hour stay with comfortable furnishings and entertainment for family and friends.",
+      "A Fully furnished staycation unit with a balcony overlooking the city and condominium amenities. Enjoy a relaxing 22-hour stay with comfortable furnishings and entertainment for family and friends.",
     size: null,
     maxGuests: null,
     beds: "Bed with clean linens and pillows",
